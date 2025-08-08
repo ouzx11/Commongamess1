@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Collect</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Montserrat', sans-serif;
+            padding: 20px;
+        }
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 800px;
+            max-height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        #cup {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            bottom: 20px;
+            background: url('karakter.png') no-repeat center center;
+            background-size: contain;
+            filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+        #cup:hover {
+            transform: scale(1.05);
+        }
+        #ball {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: url('boll.png') no-repeat center center;
+            background-size: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+        }
+        #score {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            opacity: 0;
+            pointer-events: none;
+            border-radius: 20px;
+            margin: 10px;
+            box-sizing: border-box;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+        .screen h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .screen p {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .screen .stats {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+            padding: 30px 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .screen .stats:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0.3;
+        }
+
+        .screen .stat-item {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen .stat-value {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, #fff, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .screen .stat-label {
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 15px;
+        }
+        .button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        .button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="score">Score: 0</div>
+        <div id="cup"></div>
+        <div id="ball"></div>
+        <div id="startScreen" class="screen active">
+            <h1>Common Collect</h1>
+            <p>Collect balls with Cow!<br>Every ball is valuable, don't miss any.<br>Catch more balls to reach a higher score!</p>
+
+            <button class="button" id="startButton">Start Game</button>
+        </div>
+        <div id="gameOverScreen" class="screen">
+            <h1>Game Over!</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="finalScore">0</div>
+                    <div class="stat-label">Final Score</div>
+                </div>
+            </div>
+            <p>"gMoo"</p>
+            <button class="button" id="restartButton">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const gameContainer = document.getElementById('gameContainer');
+        const cup = document.getElementById('cup');
+        const ball = document.getElementById('ball');
+        const scoreElement = document.getElementById('score');
+        const startButton = document.getElementById('startButton');
+        const restartButton = document.getElementById('restartButton');
+        const startScreen = document.getElementById('startScreen');
+        const gameOverScreen = document.getElementById('gameOverScreen');
+        let score = 0;
+        let ballSpeed = 3;
+        let ballX = 0;
+        let ballY = 0;
+        let gameRunning = false;
+        let animationFrameId;
+
+        const finalScoreElement = document.getElementById('finalScore');
+        const maxSpeedElement = document.getElementById('maxSpeed');
+
+        function initGame() {
+            score = 0;
+            ballSpeed = 3;
+            scoreElement.textContent = 'Score: 0';
+            resetBall();
+            gameRunning = true;
+            startScreen.classList.remove('active');
+            gameOverScreen.classList.remove('active');
+            gameLoop();
+        }
+
+        function resetBall() {
+            ballX = Math.random() * (gameContainer.offsetWidth - ball.offsetWidth);
+            ballY = 0;
+            ball.style.left = ballX + 'px';
+            ball.style.top = ballY + 'px';
+        }
+
+        function moveCup(e) {
+            if (!gameRunning) return;
+            
+            const containerRect = gameContainer.getBoundingClientRect();
+            let touchX;
+
+            // Mouse veya touch eventi kontrolü
+            if (e.type.startsWith('touch')) {
+                e.preventDefault(); // Sayfanın kaymasını önle
+                touchX = e.touches[0].clientX - containerRect.left - cup.offsetWidth / 2;
+            } else {
+                touchX = e.clientX - containerRect.left - cup.offsetWidth / 2;
+            }
+            
+            if (touchX >= 0 && touchX <= containerRect.width - cup.offsetWidth) {
+                cup.style.left = touchX + 'px';
+            }
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            ballY += ballSpeed;
+            ball.style.top = ballY + 'px';
+
+            // Top bardağa düştü mü kontrol et
+            const cupRect = cup.getBoundingClientRect();
+            const ballRect = ball.getBoundingClientRect();
+
+            // Çarpışma kontrolü için merkez noktaları kullan
+            const ballCenterX = ballRect.left + ballRect.width / 2;
+            const ballCenterY = ballRect.top + ballRect.height / 2;
+            const cupCenterX = cupRect.left + cupRect.width / 2;
+            const cupCenterY = cupRect.top + cupRect.height / 2;
+            
+            // Çarpışma mesafesi (yarıçapların toplamı)
+            const collisionDistance = 40; // Bu değeri görsellerin boyutuna göre ayarlayabilirsiniz
+            
+            // İki nokta arası mesafe hesapla
+            const distance = Math.sqrt(
+                Math.pow(ballCenterX - cupCenterX, 2) + 
+                Math.pow(ballCenterY - cupCenterY, 2)
+            );
+            
+            if (distance < collisionDistance) {
+                score++;
+                scoreElement.textContent = 'Score: ' + score;
+                ballSpeed += 0.2;
+                resetBall();
+            }
+
+            // Top aşağı düştü mü kontrol et
+            if (ballY > gameContainer.offsetHeight) {
+                gameRunning = false;
+                finalScoreElement.textContent = score;
+                gameOverScreen.classList.add('active');
+                return;
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // Mouse events
+        gameContainer.addEventListener('mousemove', moveCup);
+
+        // Touch events
+        gameContainer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = gameContainer.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            cup.style.left = `${x - cup.offsetWidth / 2}px`;
+        });
+
+        gameContainer.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = gameContainer.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            cup.style.left = `${x - cup.offsetWidth / 2}px`;
+        });
+        gameContainer.addEventListener('touchstart', moveCup);
+        gameContainer.addEventListener('touchmove', moveCup);
+
+        // Prevent default touch behaviors
+        gameContainer.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+        
+        gameContainer.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+        startButton.addEventListener('click', initGame);
+        restartButton.addEventListener('click', initGame);
+
+        // Başlangıç ekranını göster
+        startScreen.classList.add('active');
+    </script>
+</body>
+</html>

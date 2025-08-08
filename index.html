@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #FF6B6B;
+            --accent-color: #4ECDC4;
+            --background-color: #0A0908;
+            --text-color: #ffffff;
+            --gradient-start: #6C63FF;
+            --gradient-end: #FF6B6B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            touch-action: pan-y;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scroll-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        .scroll-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            margin: 0;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .game-button {
+            width: 300px;
+            height: 400px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(10, 9, 8, 0.8);
+            backdrop-filter: blur(15px);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .game-button:hover::before {
+            left: 100%;
+        }
+
+        .game-button:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        .game-icon {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+            transition: transform 0.3s ease;
+        }
+
+        .game-button:hover .game-icon {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .game-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .game-button:hover .game-title {
+            color: var(--accent-color);
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .game-title::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            margin-top: 0.5rem;
+            transition: width 0.3s ease;
+        }
+
+        .game-button:hover .game-title::after {
+            width: 100%;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                gap: 1.5rem;
+            }
+
+            .game-button {
+                width: 250px;
+                height: 350px;
+            }
+
+            .header h1 {
+                font-size: 3rem;
+            }
+
+            .game-icon {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .game-button {
+                width: 100%;
+                height: 300px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Common Games</h1>
+        <p>Choose your favorite game and start the adventure!</p>
+    </div>
+    <div class="container">
+        <a href="#" class="game-button" onclick="playGame(1)">
+            <img src="Common Collect/karakter.png" class="game-icon" alt="Common Collect">
+            <div class="game-title">Common Collect</div>
+        </a>
+        <a href="#" class="game-button" onclick="playGame(2)">
+            <img src="Common Jump/player.png" class="game-icon" alt="Common Jump">
+            <div class="game-title">Common Jump</div>
+        </a>
+        <a href="#" class="game-button" onclick="playGame(3)">
+            <img src="Common Run/playerjump.png" class="game-icon" alt="Common Run">
+            <div class="game-title">Common Run</div>
+        </a>
+    </div>
+
+    <script>
+        // Oyun sayfalarına yönlendirme
+        function playGame(gameNumber) {
+            switch(gameNumber) {
+                case 1:
+                    window.location.href = "Common Collect/index.html";
+                    break;
+                case 2:
+                    window.location.href = "Common Jump/index.html";
+                    break;
+                case 3:
+                    window.location.href = "Common Run/index.html";
+                    break;
+            }
+        }
+
+        // Sayfa yüklendiğinde oyun kartlarını göster
+        document.addEventListener('DOMContentLoaded', function() {
+            const gameButtons = document.querySelectorAll('.game-button');
+            gameButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const gameNumber = parseInt(this.getAttribute('onclick').match(/playGame\((\d+)\)/)[1]);
+                    playGame(gameNumber);
+                });
+            });
+        });
+        // Dokunmatik kaydırma için değişkenler
+        let startY;
+        let currentY;
+        let isDragging = false;
+        const scrollContent = document.querySelector('.scroll-content');
+        const scrollContainer = document.querySelector('.scroll-container');
+        let currentTransform = 0;
+
+        // Dokunmatik olayları dinle
+        scrollContainer.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+        });
+
+        scrollContainer.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            
+            currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+            
+            // Kaydırma miktarını sınırla
+            const maxScroll = scrollContainer.offsetHeight - scrollContent.offsetHeight;
+            currentTransform = Math.max(Math.min(currentTransform + diff, 0), maxScroll);
+            
+            // Kaydırma efekti
+            scrollContent.style.transform = `translateY(${currentTransform}px)`;
+            
+            startY = currentY;
+        });
+
+        scrollContainer.addEventListener('touchend', () => {
+            isDragging = false;
+            
+            // Kaydırma tamamlandığında pozisyonu düzelt
+            if (Math.abs(currentTransform) > 100) {
+                // Sayfayı tamamen kaydır
+                currentTransform = currentTransform > 0 ? 0 : scrollContainer.offsetHeight - scrollContent.offsetHeight;
+                scrollContent.style.transform = `translateY(${currentTransform}px)`;
+            } else {
+                // Kaydırmayı geri al
+                currentTransform = 0;
+                scrollContent.style.transform = `translateY(0)`;
+            }
+        });
+
+        // Fare olayları için de aynı kaydırma efekti
+        let isDraggingMouse = false;
+        let startX;
+
+        scrollContainer.addEventListener('mousedown', (e) => {
+            startX = e.clientY;
+            isDraggingMouse = true;
+        });
+
+        scrollContainer.addEventListener('mousemove', (e) => {
+            if (!isDraggingMouse) return;
+            
+            const diff = e.clientY - startX;
+            currentTransform = Math.max(Math.min(currentTransform + diff, 0), scrollContainer.offsetHeight - scrollContent.offsetHeight);
+            scrollContent.style.transform = `translateY(${currentTransform}px)`;
+            
+            startX = e.clientY;
+        });
+
+        scrollContainer.addEventListener('mouseup', () => {
+            isDraggingMouse = false;
+            
+            if (Math.abs(currentTransform) > 100) {
+                currentTransform = currentTransform > 0 ? 0 : scrollContainer.offsetHeight - scrollContent.offsetHeight;
+                scrollContent.style.transform = `translateY(${currentTransform}px)`;
+            } else {
+                currentTransform = 0;
+                scrollContent.style.transform = `translateY(0)`;
+            }
+        });
+        function playGame(gameNumber) {
+            switch(gameNumber) {
+                case 1:
+                    window.location.href = "Common Collect/index.html";
+                    break;
+                case 2:
+                    window.location.href = "Common Jump/index.html";
+                    break;
+                case 3:
+                    window.location.href = "Common Run/index.html";
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

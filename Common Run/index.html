@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Run</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .creative-tag {
+            color: #FFD700;
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div id="start-screen" class="screen">
+            <h1>Common Run</h1>
+            <p>"Let's eat some grass, but be careful of the rocks!"</p>
+            <p class="instructions">Can you jump over the rocks?</p>
+            <button id="start-button">Start Game</button>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <div class="background"></div>
+            <div class="score-container">
+                <div id="high-score">High Score: 0</div>
+                <div id="score">Score: 0</div>
+            </div>
+            <div id="player"></div>
+            <div id="game-area"></div>
+            <div class="ground"></div>
+        </div>
+
+        <div id="end-screen" class="screen hidden">
+            <h1>"Game Over!"</h1>
+            <p class="mafia-quote">You couldn't eat the grass!<br>Points: <span id="final-score">0</span></p>
+            <button id="restart-button">Let Me Try Again!</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF69B4; /* Pembe */
+    --secondary-color: #FF6347; /* Kırmızı */
+    --accent-color: #4169E1; /* Mavi */
+    --background-color: #FFD700; /* Altın */
+}
+
+.game-container {
+    width: 90vw;
+    height: 90vh;
+    max-width: 800px;
+    max-height: 400px;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(65, 105, 225, 0.3);
+    font-family: 'Playfair Display', serif;
+    touch-action: none;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80%;
+    background-image: url('background.png');
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    background-position: 0 0;
+    z-index: 1;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 215, 0, 0.9);
+    color: var(--primary-color);
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.screen h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.screen p {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ADD8E6;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-style: italic;
+}
+
+.instructions {
+    color: var(--primary-color) !important;
+    font-weight: bold;
+}
+
+.screen button {
+    padding: 15px 35px;
+    font-size: 18px;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Playfair Display', serif;
+}
+
+.screen button:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background-color: black;
+    z-index: 0;
+}
+
+.score-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
+
+#score, #high-score {
+    font-size: 24px;
+    color: var(--primary-color);
+    font-family: 'Playfair Display', serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#player {
+    width: 50px;
+    height: 70px;
+    position: absolute;
+    bottom: 60px;
+    left: 50px;
+    background-image: url('player.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+}
+
+#game-area {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.barrier {
+    width: 45px;
+    height: 75px;
+    position: absolute;
+    bottom: 60px;
+    background-image: url('barrier.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 10;
+    filter: drop-shadow(2px 2px 4px var(--secondary-color));
+}
